@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Water Pump Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">◉</span><div><b>AQUA</b><small>SMART SYSTEMS</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav active" href="#overview">▦ &nbsp; Overview</a>
+      <a class="nav" href="#sensors">⌁ &nbsp; Live Sensors</a>
+      <div class="side-note"><span class="pulse"></span> Hardware connection status</div>
+      <div class="side-bottom">SMART WATER<br>PUMP MONITORING</div>
+    </aside>
+
+    <main class="main" id="overview">
+      <header class="topbar">
+        <div><div class="eyebrow">WATER MANAGEMENT / MONITORING</div><h1>System Overview</h1></div>
+        <div class="status-pill"><span class="pulse"></span> SYSTEM ONLINE</div>
+      </header>
+
+      <section class="welcome">
+        <div><div class="eyebrow light">INTELLIGENT PUMP MANAGEMENT</div>
+          <h2>Monitor smarter.<br><em>Manage better.</em></h2>
+          <p>Real-time visibility into your water pump's operating condition.</p>
+        </div>
+        <div class="water-art"><div class="ring ring1"></div><div class="ring ring2"></div><div class="drop">◆</div></div>
+      </section>
+
+      <section class="section-head" id="sensors"><div><div class="eyebrow">LIVE TELEMETRY</div><h2>Sensor readings</h2></div><span class="updated" id="updated">Waiting for update</span></section>
+      <section class="metrics">
+        <article class="metric"><div class="metric-top"><span>🌡</span><span class="metric-tag">TEMPERATURE</span></div><div class="metric-value"><span id="temperature">28.6</span><small>°C</small></div><div class="metric-foot">Motor environment</div></article>
+        <article class="metric"><div class="metric-top"><span>〰</span><span class="metric-tag">VIBRATION</span></div><div class="metric-value"><span id="vibration">0.18</span><small>g</small></div><div class="metric-foot">Vibration intensity</div></article>
+        <article class="metric"><div class="metric-top"><span>◉</span><span class="metric-tag">PUMP STATUS</span></div><div class="metric-value status-value" id="pumpStatus">OFF</div><div class="metric-foot">Current operating state</div></article>\n        <article class="metric"><div class="metric-top"><span>⏻</span><span class="metric-tag">RELAY STATUS</span></div><div class="metric-value status-value" id="relayStatus">UNKNOWN</div><div class="metric-foot">Relay feedback unavailable until hardware is connected</div></article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel control-panel">
+          <div class="panel-head"><div><div class="eyebrow">REMOTE OPERATION</div><h2>Pump control</h2></div><span class="control-icon">⏻</span></div>
+          <p>Switch the pump state from this dashboard preview.</p>
+          <div class="control-row"><div><b id="controlLabel">Pump is OFF</b><small>Manual control</small></div><button id="toggleBtn" class="toggle-btn" onclick="togglePump()">Turn ON</button></div>
+          <div class="warning">⚠ Demo control only — no physical pump is connected yet.</div>
+        </article>
+        <article class="panel alert-panel">
+          <div class="panel-head"><div><div class="eyebrow">SYSTEM HEALTH</div><h2>Alerts & activity</h2></div><span class="alert-icon">✓</span></div>
+          <div class="alert-line"><span class="ok-dot"></span><div><b id="alertText">System operating normally</b><small id="alertTime">Latest status</small></div></div>
+          <div class="divider"></div>
+          <div class="mode-row"><span>Connection mode</span><b id="mode">DEMO</b></div>
+          <div class="mode-row"><span>USB Serial</span><b id="usbStatus">Checking…</b></div>\n          <div class="mode-row"><span>Backend API</span><b id="apiStatus">Checking…</b></div>
+        </article>
+      </section>
+      <footer>SMART WATER PUMP MONITORING SYSTEM <span>JAVA · SPRING BOOT · ESP32 READY</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
